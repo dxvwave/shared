@@ -1,7 +1,23 @@
 [project]
 name = "shared"
-version = "0.0.1"
-description = "Add your description here"
+version = "0.1.0"
+description = "Shared utilities for microservices"
 readme = "README.md"
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "fastapi>=0.128.0",
+    "grpcio>=1.76.0",
+    "protobuf>=6.33.5",
+    "sqlalchemy[asyncio]>=2.0.46",
+    "contracts",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/shared"]
+
+[tool.uv.sources]
+contracts = { git = "https://github.com/dxvwave/contracts.git", rev = "0.1.1" }
